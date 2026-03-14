@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jeff The Handyman — Atlanta, GA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F2EDE4;
+  --parchment: #E8E0D0;
+  --ink: #1A1714;
+  --ink-mid: #3D3830;
+  --ink-light: #7A7060;
+  --rust: #C0451A;
+  --rust-light: #E05525;
+  --rule: rgba(26,23,20,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+.sample-bar {
+  background: var(--rust);
+  color: #fff;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  font-weight: 600;
+}
+
+nav {
+  border-bottom: 2px solid var(--ink);
+  padding: 0 48px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-brand {
+  padding: 18px 32px 18px 0;
+  border-right: 1px solid var(--rule);
+  margin-right: 32px;
+}
+
+.nav-brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.nav-brand-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  flex: 1;
+}
+
+.nav-links li a {
+  padding: 0 22px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  text-decoration: none;
+  border-right: 1px solid var(--rule);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.nav-links li a:hover { color: var(--rust); }
+
+.nav-phone {
+  display: flex;
+  align-items: center;
+  padding-left: 28px;
+}
+
+.nav-phone a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--rust);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-phone-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  min-height: calc(100vh - 110px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-left {
+  padding: 64px 56px;
+  border-right: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-kicker {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--rust);
+}
+
+.hero-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.hero-headline em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--rust);
+  font-size: 0.78em;
+}
+
+.hero-bottom {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 36px;
+}
+
+.hero-desc {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+}
+
+.hero-cta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.btn-call {
+  background: var(--rust);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s;
+}
+.btn-call:hover { background: var(--rust-light); }
+
+.btn-outline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-outline:hover { color: var(--rust); border-color: var(--rust); }
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 32px 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-stat:last-child { border-bottom: none; }
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+.stat-num sup {
+  font-size: 0.4em;
+  vertical-align: super;
+  color: var(--rust);
+}
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-top: 6px;
+}
+.stat-note {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* SERVICES */
+.services-section { border-bottom: 2px solid var(--ink); }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 20px 48px;
+}
+
+.section-header-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rust);
+  padding-right: 28px;
+  border-right: 1px solid var(--rule);
+  margin-right: 28px;
+  white-space: nowrap;
+}
+
+.section-header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.service-item {
+  padding: 36px 32px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.2s;
+}
+.service-item:hover { background: var(--parchment); }
+.service-item:nth-child(4n) { border-right: none; }
+
+.service-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--rust);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.service-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.service-body {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* QUOTE BAND */
+.quote-band {
+  background: var(--ink);
+  padding: 64px 48px;
+  border-bottom: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+
+.quote-text {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  max-width: 720px;
+}
+.quote-text::before { content: '\201C'; }
+.quote-text::after  { content: '\201D'; }
+
+.quote-attr {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust-light);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* WHY BAND */
+.why-band {
+  border-bottom: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.why-item {
+  padding: 48px 36px;
+  border-right: 1px solid var(--rule);
+}
+.why-item:last-child { border-right: none; }
+
+.why-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.why-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 8px;
+}
+
+.why-body {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* REVIEWS */
+.reviews-section { border-bottom: 2px solid var(--ink); }
+
+.reviews-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.review-item {
+  padding: 44px 38px;
+  border-right: 1px solid var(--rule);
+}
+.review-item:last-child { border-right: none; }
+
+.review-stars {
+  font-size: 0.85rem;
+  color: var(--rust);
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+.review-copy {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.review-from {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.review-from::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--rust);
+  flex-shrink: 0;
+}
+
+/* CTA */
+.cta-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 56px 48px;
+  gap: 48px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--parchment);
+}
+
+.cta-left h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.cta-left p {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  max-width: 420px;
+}
+
+.cta-right { text-align: right; }
+
+.cta-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--rust);
+  line-height: 1;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 10px;
+  transition: color 0.15s;
+}
+.cta-number:hover { color: var(--rust-light); }
+
+.cta-avail {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+footer {
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--cream);
+}
+
+.footer-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footer-copy { font-size: 0.76rem; color: var(--ink-light); }
+
+.footer-area {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 40px 24px; border-right: none; border-bottom: 2px solid var(--ink); }
+  .hero-right { flex-direction: row; }
+  .hero-stat { border-right: 1px solid var(--rule); border-bottom: none; }
+  .hero-stat:last-child { border-right: none; }
+  .hero-bottom { grid-template-columns: 1fr; }
+
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-item:nth-child(4n) { border-right: 1px solid var(--rule); }
+  .service-item:nth-child(2n) { border-right: none; }
+
+  .reviews-inner { grid-template-columns: 1fr; }
+  .review-item { border-right: none; border-bottom: 1px solid var(--rule); }
+  .review-item:last-child { border-bottom: none; }
+
+  .why-band { grid-template-columns: repeat(2, 1fr); }
+  .why-item:nth-child(2) { border-right: none; }
+  .why-item:nth-child(3) { border-top: 1px solid var(--rule); }
+  .why-item:nth-child(4) { border-right: none; border-top: 1px solid var(--rule); }
+
+  .quote-band { grid-template-columns: 1fr; gap: 24px; padding: 44px 24px; }
+  .quote-attr { text-align: left; }
+
+  .cta-footer { grid-template-columns: 1fr; padding: 40px 24px; }
+  .cta-right { text-align: left; }
+
+  .section-header { padding: 16px 24px; }
+  footer { padding: 24px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="sample-bar">Sample website — built by Nolvek for Jeff The Handyman &nbsp;·&nbsp; nolvek.online</div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-name">Jeff The Handyman</div>
+    <div class="nav-brand-sub">Atlanta, Georgia</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-phone">
+    <div>
+      <div class="nav-phone-label">Call anytime</div>
+      <a href="tel:4045431988">(404) 543-1988</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-kicker">Atlanta's Handyman · Available 24/7</div>
+      <h1 class="hero-headline">
+        Fix It<br/>
+        <em>Right.</em><br/>
+        First Time.
+      </h1>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-desc">Plumbing, electrical, carpentry, painting, appliance repair, TV mounting and more. One call gets it handled — budget-friendly pricing, no job too small, no runaround.</p>
+      <div class="hero-cta-block">
+        <a href="tel:4045431988" class="btn-call">Call (404) 543-1988</a>
+        <a href="#services" class="btn-outline">See all services →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="stat-num">4.5<sup>★</sup></div>
+      <div class="stat-label">Yelp Rating</div>
+      <div class="stat-note">15+ verified reviews</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Always Open</div>
+      <div class="stat-note">Including weekends & holidays</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Free Estimates</div>
+      <div class="stat-note">No obligation, no surprises</div>
+    </div>
+  </div>
+</div>
+
+<div class="services-section" id="services">
+  <div class="section-header">
+    <div class="section-header-label">What Jeff Does</div>
+    <div class="section-header-title">Services — Ask About Anything Not Listed</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-title">Plumbing</div>
+      <div class="service-body">Faucet install & repair, drain clearing, garbage disposal, bathtub & shower fixtures.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-title">Electrical</div>
+      <div class="service-body">Outlets, switches, ceiling fans, light fixtures, GFCI installs, and general electrical repairs.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-title">Carpentry</div>
+      <div class="service-body">Door install & repair, drywall work, cabinet repair, flooring, baseboards & trim.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-title">Painting</div>
+      <div class="service-body">Interior painting, caulking, wall prep, touch-ups — clean finish every time.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-title">TV Mounting</div>
+      <div class="service-body">Safe wall mounting for any TV size with clean cord management.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-title">Appliances</div>
+      <div class="service-body">Install & repair washers, dryers, dishwashers, refrigerators, and more.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">07</div>
+      <div class="service-title">Assembly</div>
+      <div class="service-body">IKEA, Wayfair, Amazon — any flatpack furniture assembled quickly and correctly.</div>
+    </div>
+    <div class="service-item">
+      <div class="service-num">08</div>
+      <div class="service-title">General Repairs</div>
+      <div class="service-body">Gutters, windows, childproofing, floor repair, and whatever else needs handling.</div>
+    </div>
+  </div>
+</div>
+
+<div class="quote-band">
+  <div class="quote-text">Jeff came out the same evening and fixed what two other guys couldn't figure out. Honest pricing and no surprises on the bill.</div>
+  <div class="quote-attr">Verified Yelp Review<br/>Buckhead, Atlanta GA</div>
+</div>
+
+<div class="why-band">
+  <div class="why-item">
+    <div class="why-big">24/7</div>
+    <div class="why-title">Always Available</div>
+    <div class="why-body">Emergencies don't follow business hours. Jeff picks up nights, weekends, and holidays.</div>
+  </div>
+  <div class="why-item">
+    <div class="why-big">4.5★</div>
+    <div class="why-title">Yelp Rated</div>
+    <div class="why-body">Real reviews from real Atlanta homeowners — not a call center, not a franchise.</div>
+  </div>
+  <div class="why-item">
+    <div class="why-big">$0</div>
+    <div class="why-title">Free Estimates</div>
+    <div class="why-body">Know your cost upfront. No hidden fees, no surprises when the job's done.</div>
+  </div>
+  <div class="why-item">
+    <div class="why-big">1</div>
+    <div class="why-title">Guy. One Call.</div>
+    <div class="why-body">You deal with Jeff directly — not a dispatcher, not a rotation of strangers.</div>
+  </div>
+</div>
+
+<div class="reviews-section" id="reviews">
+  <div class="section-header">
+    <div class="section-header-label">Client Reviews</div>
+    <div class="section-header-title">What Atlanta Homeowners Are Saying</div>
+  </div>
+  <div class="reviews-inner">
+    <div class="review-item">
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <div class="review-copy">"Same-day service, honest quote, everything fixed perfectly. This is the only handyman I'm calling from now on."</div>
+      <div class="review-from">Marcus T. &nbsp;·&nbsp; Sandy Springs</div>
+    </div>
+    <div class="review-item">
+      <div class="review-stars">★ ★ ★ ★ ★</div>
+      <div class="review-copy">"Called late Friday about a broken garbage disposal. Jeff answered, came within the hour, and charged a completely fair price."</div>
+      <div class="review-from">Diane W. &nbsp;·&nbsp; Buckhead</div>
+    </div>
+    <div class="review-item">
+      <div class="review-stars">★ ★ ★ ★ ½</div>
+      <div class="review-copy">"TV mount, door repair, and drywall all in one visit. Efficient, no mess, no upselling. Will definitely call again."</div>
+      <div class="review-from">Kevin R. &nbsp;·&nbsp; Brookhaven</div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-footer" id="contact">
+  <div class="cta-left">
+    <h2>Something Need<br/>Fixing?</h2>
+    <p>One call and Jeff handles it. Serving Sandy Springs, Buckhead, Brookhaven, and all of Atlanta — any hour, any day.</p>
+  </div>
+  <div class="cta-right">
+    <a href="tel:4045431988" class="cta-number">(404) 543-1988</a>
+    <div class="cta-avail">Open 24 Hours · 7 Days a Week</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">Jeff The Handyman</div>
+  <div class="footer-copy">© 2025 Jeff The Handyman · Atlanta, GA 30342</div>
+  <div class="footer-area">Sandy Springs · Buckhead · Brookhaven · Atlanta Metro</div>
+</footer>
+
+</body>
+</html>
